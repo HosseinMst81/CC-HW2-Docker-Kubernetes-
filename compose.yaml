@@ -15,9 +15,9 @@ services:
         --max-inflight "$${SERVER2_MAX_INFLIGHT:-4}"
         --delay-ms "$${SERVER2_DELAY_MS:-250}"
     environment:
-      SERVER2_WORKERS: "5"
-      SERVER2_MAX_INFLIGHT: "4"
-      SERVER2_DELAY_MS: "250"
+      SERVER2_WORKERS: "${SERVER2_WORKERS:-5}"
+      SERVER2_MAX_INFLIGHT: "${SERVER2_MAX_INFLIGHT:-4}"
+      SERVER2_DELAY_MS: "${SERVER2_DELAY_MS:-250}"
     expose:
       - "8001"
     networks:
@@ -54,9 +54,9 @@ services:
         --max-inflight "$${SERVER1_MAX_INFLIGHT:-64}"
         --upstream-timeout "$${UPSTREAM_TIMEOUT:-30}"
     environment:
-      SERVER1_WORKERS: "5"
-      SERVER1_MAX_INFLIGHT: "64"
-      UPSTREAM_TIMEOUT: "30"
+      SERVER1_WORKERS: "${SERVER1_WORKERS:-5}"
+      SERVER1_MAX_INFLIGHT: "${SERVER1_MAX_INFLIGHT:-64}"
+      UPSTREAM_TIMEOUT: "${UPSTREAM_TIMEOUT:-30}"
     ports:
       - "8000:8000"
     networks:
