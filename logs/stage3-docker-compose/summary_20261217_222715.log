@@ -1,0 +1,13 @@
+Target URL: http://localhost:8000/data
+Concurrency: 64
+Requested load duration (seconds): 60.0
+Actual elapsed time (seconds): 63.91
+Total requests: 1272
+Successful requests: 1272
+Failed requests: 0
+Success rate: 100.00%
+Mean response time, all attempts (ms): 3103.619
+Mean response time, successful requests (ms): 3103.619
+Minimum successful response time (ms): 256.321
+Maximum successful response time (ms): 4046.357
+CSV log: D:\Daneshgoh\Master\Term 3\Cloud Computation\2\CC-HW2-Docker-Kubernetes-\logs\stage3-docker-compose\requests_20261217_222715.csv
