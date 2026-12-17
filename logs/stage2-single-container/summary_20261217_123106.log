@@ -1,0 +1,13 @@
+Target URL: http://localhost:8080/data
+Concurrency: 64
+Requested load duration (seconds): 60.0
+Actual elapsed time (seconds): 63.85
+Total requests: 1008
+Successful requests: 1008
+Failed requests: 0
+Success rate: 100.00%
+Mean response time, all attempts (ms): 3918.311
+Mean response time, successful requests (ms): 3918.311
+Minimum successful response time (ms): 364.056
+Maximum successful response time (ms): 4143.111
+CSV log: /home/kali/CC-HW2-Docker-Kubernetes-/logs/stage2-single-container/requests_20261217_123106.csv
