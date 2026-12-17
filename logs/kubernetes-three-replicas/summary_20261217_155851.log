@@ -1,0 +1,13 @@
+Target URL: http://192.168.49.2:30080/data
+Concurrency: 64
+Requested load duration (seconds): 60.0
+Actual elapsed time (seconds): 62.34
+Total requests: 2852
+Successful requests: 2852
+Failed requests: 0
+Success rate: 100.00%
+Mean response time, all attempts (ms): 1364.573
+Mean response time, successful requests (ms): 1364.573
+Minimum successful response time (ms): 256.683
+Maximum successful response time (ms): 2887.133
+CSV log: /home/kali/CC-HW2-Docker-Kubernetes-/logs/kubernetes-three-replicas/requests_20261217_155851.csv
