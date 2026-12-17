@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server2
+  labels:
+    app: server2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server2
+  template:
+    metadata:
+      labels:
+        app: server2
+    spec:
+      containers:
+        - name: server2
+          image: cloud-ex2-services:local
+          imagePullPolicy: IfNotPresent
+          command: ["python", "server2.py"]
+          args:
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8001"
+            - "--service-name"
+            - "backend-kubernetes"
+            - "--workers"
+            - "1"
+            - "--max-inflight"
+            - "4"
+            - "--delay-ms"
+            - "250"
+          ports:
+            - name: http
+              containerPort: 8001
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: server2
+spec:
+  type: ClusterIP
+  selector:
+    app: server2
+  ports:
+    - name: http
+      port: 8001
+      targetPort: http
+

@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server1
+  labels:
+    app: server1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server1
+  template:
+    metadata:
+      labels:
+        app: server1
+    spec:
+      containers:
+        - name: server1
+          image: cloud-ex2-services:local
+          imagePullPolicy: IfNotPresent
+          command: ["python", "server1.py"]
+          args:
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8000"
+            - "--service-name"
+            - "gateway-kubernetes"
+            - "--server2-url"
+            - "http://server2:8001"
+            - "--workers"
+            - "1"
+            - "--max-inflight"
+            - "64"
+            - "--upstream-timeout"
+            - "30"
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: server1
+spec:
+  type: NodePort
+  selector:
+    app: server1
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      nodePort: 30080
+
