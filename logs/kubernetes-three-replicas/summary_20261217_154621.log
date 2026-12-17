@@ -1,0 +1,13 @@
+Target URL: /data
+Concurrency: 64
+Requested load duration (seconds): 60.0
+Actual elapsed time (seconds): 60.02
+Total requests: 50971
+Successful requests: 0
+Failed requests: 50971
+Success rate: 0.00%
+Mean response time, all attempts (ms): 0.138
+Mean response time, successful requests (ms): 0.000
+Minimum successful response time (ms): 0.000
+Maximum successful response time (ms): 0.000
+CSV log: /home/kali/CC-HW2-Docker-Kubernetes-/logs/kubernetes-three-replicas/requests_20261217_154621.csv
