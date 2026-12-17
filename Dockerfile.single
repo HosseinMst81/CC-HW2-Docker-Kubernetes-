@@ -1,7 +1,7 @@
 # One Alpine-based image/container hosting both application services.
 FROM alpine:3.21
 
-RUN apk add --no-cache bash tini python3 py3-pip build-base linux-headers \
+RUN apk add --no-cache bash python3 py3-pip build-base linux-headers \
     && python3 -m venv /opt/venv
 
 ENV PATH="/opt/venv/bin:${PATH}" \
@@ -16,7 +16,5 @@ COPY server1.py server2.py run-both.sh ./
 RUN chmod +x /app/run-both.sh
 
 EXPOSE 8000 8001
-STOPSIGNAL SIGTERM
-ENTRYPOINT ["tini", "-g", "--"]
 CMD ["/app/run-both.sh"]
 
