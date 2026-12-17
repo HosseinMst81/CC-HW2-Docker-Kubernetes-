@@ -1,0 +1,79 @@
+services:
+  server2:
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+    image: cloud-ex2-services:local
+    container_name: cloud-ex2-server2
+    command:
+      - sh
+      - -c
+      - >-
+        exec python server2.py --host 0.0.0.0 --port 8001
+        --service-name backend-compose
+        --workers "$${SERVER2_WORKERS:-5}"
+        --max-inflight "$${SERVER2_MAX_INFLIGHT:-4}"
+        --delay-ms "$${SERVER2_DELAY_MS:-250}"
+    environment:
+      SERVER2_WORKERS: "5"
+      SERVER2_MAX_INFLIGHT: "4"
+      SERVER2_DELAY_MS: "250"
+    expose:
+      - "8001"
+    networks:
+      - cloud-ex2
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  server1:
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+    image: cloud-ex2-services:local
+    container_name: cloud-ex2-server1
+    depends_on:
+      server2:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - >-
+        exec python server1.py --host 0.0.0.0 --port 8000
+        --service-name gateway-compose
+        --server2-url http://server2:8001
+        --workers "$${SERVER1_WORKERS:-5}"
+        --max-inflight "$${SERVER1_MAX_INFLIGHT:-64}"
+        --upstream-timeout "$${UPSTREAM_TIMEOUT:-30}"
+    environment:
+      SERVER1_WORKERS: "5"
+      SERVER1_MAX_INFLIGHT: "64"
+      UPSTREAM_TIMEOUT: "30"
+    ports:
+      - "8000:8000"
+    networks:
+      - cloud-ex2
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  cloud-ex2:
+    driver: bridge
+
